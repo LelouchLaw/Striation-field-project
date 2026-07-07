@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Striation Field — Präsentation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css" />
+  <style>
+    :root {
+      --black: #111;
+      --white: #fff;
+      --grey: #888;
+      --light: #f4f4f4;
+    }
+
+    .reveal {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: var(--black);
+    }
+
+    /* All slides white background by default */
+    .reveal .slides section {
+      background: var(--white);
+      height: 100%;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 80px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    /* Inverted slide */
+    .reveal .slides section.inv {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .reveal .slides section.inv .label { color: #666; }
+    .reveal .slides section.inv hr { border-color: #333; }
+
+    /* Typography */
+    .reveal h1 {
+      font-size: 3.2em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin: 0 0 0.2em;
+      text-transform: none;
+      color: inherit;
+    }
+
+    .reveal h2 {
+      font-size: 2em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.5em;
+      text-transform: none;
+      color: inherit;
+    }
+
+    .reveal h3 {
+      font-size: 1.1em;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0 0 1em;
+      color: var(--grey);
+    }
+
+    .reveal p {
+      font-size: 1em;
+      line-height: 1.65;
+      margin: 0 0 0.6em;
+      color: inherit;
+    }
+
+    .reveal ul {
+      list-style: none;
+      padding: 0; margin: 0;
+    }
+
+    .reveal ul li {
+      font-size: 1em;
+      line-height: 1.7;
+      padding-left: 1.2em;
+      position: relative;
+      color: inherit;
+    }
+
+    .reveal ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--grey);
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      width: 100%;
+      margin: 1.2em 0;
+    }
+
+    .label {
+      font-size: 0.72em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 0.6em;
+    }
+
+    .big {
+      font-size: 5em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+    }
+
+    .mono {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85em;
+      background: var(--light);
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+      color: var(--black);
+    }
+
+    .inv .mono {
+      background: #222;
+      color: #eee;
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      width: 100%;
+    }
+
+    .cols.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .card {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .inv .card {
+      background: #1e1e1e;
+    }
+
+    .card h4 {
+      font-size: 0.9em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.6em;
+      color: inherit;
+    }
+
+    .card p, .card li {
+      font-size: 0.82em;
+    }
+
+    .number {
+      font-size: 3.5em;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.1em;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+      padding: 0.2em 0.7em;
+      border-radius: 999px;
+      margin-bottom: 1em;
+      opacity: 0.5;
+    }
+
+    /* Stripe decoration */
+    .stripe-deco {
+      width: 100%;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--black) 0px,
+        var(--black) 3px,
+        transparent 3px,
+        transparent 9px
+      );
+      margin-bottom: 2em;
+      opacity: 0.15;
+    }
+
+    .inv .stripe-deco {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--white) 0px,
+        var(--white) 3px,
+        transparent 3px,
+        transparent 9px
+      );
+      opacity: 0.15;
+    }
+
+    /* Slide number */
+    .reveal .slide-number {
+      font-size: 11px;
+      color: #bbb;
+      background: transparent;
+    }
+
+    /* Highlight text */
+    .hi { font-weight: 700; }
+
+    /* Formula display */
+    .formula {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      font-size: 1.15em;
+      font-weight: 700;
+      flex-wrap: wrap;
+      margin: 0.6em 0;
+    }
+
+    .formula .plus {
+      color: var(--grey);
+      font-weight: 400;
+    }
+
+    .formula .term {
+      background: var(--black);
+      color: var(--white);
+      padding: 0.2em 0.6em;
+      border-radius: 6px;
+      font-size: 0.9em;
+      letter-spacing: 0.05em;
+    }
+
+    .inv .formula .term {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .score-demo {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 0.5em;
+    }
+
+    .score-demo .scard {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 16px 24px;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .scard .val { font-size: 2em; font-weight: 700; line-height: 1; }
+    .scard .desc { font-size: 0.72em; color: var(--grey); margin-top: 4px; }
+
+    .inv .scard { background: #1e1e1e; }
+
+    /* Progress bar for timer visualization */
+    .timer-bar {
+      width: 100%;
+      height: 8px;
+      background: #eee;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.4em;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--black);
+      border-radius: 4px;
+    }
+
+    .inv .timer-bar { background: #333; }
+    .inv .timer-bar-fill { background: var(--white); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ① TITEL -->
+    <section class="inv">
+      <div class="stripe-deco"></div>
+      <div class="label">WPM Design Pattern — SS 2026</div>
+      <h1>Striation<br>Field</h1>
+      <hr>
+      <p style="font-size:0.9em; opacity:0.6;">Lawend Ahmad &amp; Engin &nbsp;·&nbsp; Meilenstein 3: Digital Poster</p>
+    </section>
+
+    <!-- ② THESE -->
+    <section>
+      <div class="label">Konzept</div>
+      <h2>Eine Linie.<br>Ein System.</h2>
+      <hr>
+      <p>Aus der maximal reduzierten Grundform <span class="hi">Linie</span> entsteht durch Wiederholung, variable Abstände und feldbasierte Krümmung ein Muster zwischen <span class="hi">Ordnung</span>, <span class="hi">Tarnung</span> und <span class="hi">Verzerrung</span>.</p>
+      <div class="formula" style="margin-top:1.2em;">
+        <span class="term">Grundform</span>
+        <span class="plus">+</span>
+        <span class="term">Regeln</span>
+        <span class="plus">+</span>
+        <span class="term">Wiederholung</span>
+        <span class="plus">+</span>
+        <span class="term">Transformation</span>
+      </div>
+    </section>
+
+    <!-- ③ GRUNDFORM -->
+    <section>
+      <div class="label">Grundform</div>
+      <h2>Die Linie</h2>
+      <hr>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Schwarz, organisch gekrümmt</li>
+            <li>Variierende Dicke</li>
+            <li>Richtung &amp; Krümmung als Gestaltungsmittel</li>
+            <li>Streng schwarz-weiß</li>
+            <li>Keine dekorativen Elemente</li>
+          </ul>
+        </div>
+        <div>
+          <div class="card">
+            <h4>Technisch</h4>
+            <ul>
+              <li><span class="mono">p5.js</span> Instance Mode</li>
+              <li>Perlin Noise für Krümmung</li>
+              <li>Jede Linie: Position, Phase, Lean, Dicke</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ REGELN -->
+    <section>
+      <div class="label">Anwendungsregeln</div>
+      <h2>Das System</h2>
+      <hr>
+      <div class="cols three">
+        <div class="card">
+          <h4>01 Parallellauf</h4>
+          <p>Linien verlaufen grundsätzlich parallel oder leicht diagonal.</p>
+        </div>
+        <div class="card">
+          <h4>02 Variabler Abstand</h4>
+          <p>Der Abstand zwischen Linien variiert kontrolliert durch Band- &amp; Gap-Parameter.</p>
+        </div>
+        <div class="card">
+          <h4>03 Feldkrümmung</h4>
+          <p>Linien werden durch Perlin Noise oder ein unsichtbares Flow Field gekrümmt.</p>
+        </div>
+      </div>
+      <div class="cols three" style="margin-top:16px;">
+        <div class="card">
+          <h4>04 Dichte</h4>
+          <p>Entsteht durch Wiederholung und Nähe — kein grafisches Füllmittel.</p>
+        </div>
+        <div class="card">
+          <h4>05 Kontrast</h4>
+          <p>Schwarz-Weiß bleibt hart und reduziert. Keine Grautöne.</p>
+        </div>
+        <div class="card">
+          <h4>06 Störung</h4>
+          <p>Störungen entstehen nicht zufällig, sondern durch definierte Parameter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ PLAIN TITLE -->
+    <section class="inv">
+      <div class="stripe-deco"></div>
+      <div class="tag">Meilenstein 1</div>
+      <div class="big">Plain</div>
+      <p style="opacity:0.5; margin-top:0.6em;">Drei statische Pattern-Sets</p>
+    </section>
+
+    <!-- ⑥ PLAIN 3 SETS -->
+    <section>
+      <div class="label">Plain — Drei Sets</div>
+      <h2>Pattern Grammar</h2>
+      <hr>
+      <div class="cols three">
+        <div class="card">
+          <div class="number">01</div>
+          <h4>Band Grammar</h4>
+          <p>Ruhiges Feld fast vertikaler Linien. Minimal organisch. Zeigt die Grundgrammatik des Systems.</p>
+        </div>
+        <div class="card">
+          <div class="number">02</div>
+          <h4>Motion Camouflage</h4>
+          <p>Stärker gekrümmt, dichter, unruhiger. Mehr Spannung. Verdichtung als Tarnstruktur.</p>
+        </div>
+        <div class="card">
+          <div class="number">03</div>
+          <h4>Threshold Reveal</h4>
+          <p>Das Wort <span class="mono">HIDE</span> ist im Linienfeld verborgen. Sichtbar nur bei <span class="mono">0.29×</span> Speed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ ANIMATED TITLE -->
+    <section class="inv">
+      <div class="stripe-deco"></div>
+      <div class="tag">Meilenstein 2</div>
+      <div class="big">Animated</div>
+      <p style="opacity:0.5; margin-top:0.6em;">Bewegung als Gestaltungsmittel</p>
+    </section>
+
+    <!-- ⑧ ANIMATED -->
+    <section>
+      <div class="label">Animated</div>
+      <h2>Das Streifenfeld<br>in Bewegung</h2>
+      <hr>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Endloses horizontales Scrolling</li>
+            <li>Linien werden laufend gespawnt &amp; entfernt</li>
+            <li>Speed-Regler als zentraler Interaktionsparameter</li>
+            <li>Bei <span class="mono">0.29×</span> wird <span class="mono">HIDE</span> im Feld lesbar</li>
+            <li>Echtzeit-Uhr als Textmaske im Intro</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Transformation</h4>
+          <p>Geschwindigkeit verändert die Wahrnehmung des gleichen Musters grundlegend — aus Tarnung wird Lesbarkeit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑨ DIGITAL POSTER TITLE -->
+    <section class="inv">
+      <div class="stripe-deco"></div>
+      <div class="tag">Meilenstein 3</div>
+      <div class="big">Digital<br>Poster</div>
+      <p style="opacity:0.5; margin-top:0.6em;">Das Muster wird zum Spiel</p>
+    </section>
+
+    <!-- ⑩ GAME CONCEPT -->
+    <section>
+      <div class="label">Digital Poster — Konzept</div>
+      <h2>Speed Reveal<br>als Spielmechanik</h2>
+      <hr>
+      <p>Das verborgene Wort im Streifenfeld wird zur Spielaufgabe: Der Benutzer steuert die Geschwindigkeit, um das Wort sichtbar zu machen — und muss es erraten.</p>
+      <div class="cols" style="margin-top:1.2em;">
+        <div class="card">
+          <h4>Gestalterische Logik</h4>
+          <p>Das Pattern selbst ist die Benutzeroberfläche. Kein Wort ist außerhalb des Musters sichtbar.</p>
+        </div>
+        <div class="card">
+          <h4>Interaktion</h4>
+          <p>Speed-Slider steuert die Wahrnehmung. Eingabe im Textfeld. Enter zum Absenden.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑪ GAME MECHANICS -->
+    <section>
+      <div class="label">Digital Poster — Mechanik</div>
+      <h2>Game Design</h2>
+      <hr>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>5 Runden pro Spiel</li>
+            <li>16 verschiedene versteckte Wörter</li>
+            <li>10 Sekunden Countdown pro Runde</li>
+            <li>Punkte = verbleibende Sekunden bei richtiger Antwort</li>
+            <li>Automatischer Übergang nach richtiger Antwort</li>
+            <li>Grünes / rotes Feedback durch Linienfarbe</li>
+          </ul>
+        </div>
+        <div>
+          <div class="score-demo">
+            <div class="scard">
+              <div class="val">50</div>
+              <div class="desc">Max Punkte</div>
+            </div>
+            <div class="scard">
+              <div class="val">10s</div>
+              <div class="desc">Pro Runde</div>
+            </div>
+            <div class="scard">
+              <div class="val">5</div>
+              <div class="desc">Runden</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="label" style="margin-bottom:6px;">Timer-Feedback</div>
+            <div class="timer-bar"><div class="timer-bar-fill" style="width:100%;"></div></div>
+            <div class="timer-bar" style="margin-top:6px;"><div class="timer-bar-fill" style="width:50%;"></div></div>
+            <div class="timer-bar" style="margin-top:6px;"><div class="timer-bar-fill" style="width:20%; background:#cc2200;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑫ TECHNIK -->
+    <section>
+      <div class="label">Technik</div>
+      <h2>Umsetzung</h2>
+      <hr>
+      <div class="cols three">
+        <div class="card">
+          <h4>Rendering</h4>
+          <ul>
+            <li><span class="mono">p5.js</span> Instance Mode</li>
+            <li>60 fps Canvas</li>
+            <li>Perlin Noise Krümmung</li>
+            <li>Band/Gap-Spawning</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Textmaske</h4>
+          <ul>
+            <li>Off-screen Graphics Buffer</li>
+            <li>Pixel-Sampling per Frame</li>
+            <li>Noise-Displacement im Wortbereich</li>
+            <li>16 zufällige Wörter</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Spielsystem</h4>
+          <ul>
+            <li>Score = Restzeit bei Erfolg</li>
+            <li><span class="mono">setInterval</span> Countdown</li>
+            <li>Runden-State-Machine</li>
+            <li>CSS Transition Flash</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑬ LIVE DEMO -->
+    <section class="inv">
+      <div class="stripe-deco"></div>
+      <div class="big" style="opacity:0.15; position:absolute; right:80px; top:50%; transform:translateY(-50%);">▶</div>
+      <div class="label">Jetzt</div>
+      <h1>Live<br>Demo</h1>
+      <hr>
+      <p style="opacity:0.5;">index.html öffnen &nbsp;·&nbsp; Speed-Regler &nbsp;·&nbsp; Wort erraten</p>
+    </section>
+
+    <!-- ⑭ REFLEXION -->
+    <section>
+      <div class="label">Rückblick</div>
+      <h2>Was wir<br>gelernt haben</h2>
+      <hr>
+      <div class="cols">
+        <div>
+          <ul>
+            <li>Reduktion erzeugt mehr Ausdruckskraft als Komplexität</li>
+            <li>Geschwindigkeit als gestalterischer Parameter</li>
+            <li>Muster kann gleichzeitig Tarnung und Träger von Information sein</li>
+            <li>Interaktion entsteht aus dem System selbst — kein externer UI-Layer</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Team</h4>
+          <p><span class="hi">Lawend</span> — Grundsystem, Perlin Noise, Textmaske, Scrolling, Score-System</p>
+          <p style="margin-top:0.6em;"><span class="hi">Engin</span> — Game-Layer, Clock-Intro, UI-Polish</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑮ ENDE -->
+    <section class="inv">
+      <div class="stripe-deco"></div>
+      <h1 style="opacity:0.12; font-size:8em; position:absolute; right:-20px; top:50%; transform:translateY(-50%); letter-spacing:-0.05em;">HIDE</h1>
+      <div class="label">Danke</div>
+      <h1>Striation<br>Field</h1>
+      <hr>
+      <p style="opacity:0.5;">Lawend Ahmad &amp; Engin &nbsp;·&nbsp; WPM Design Pattern SS 2026</p>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'none',
+    controls: true,
+    progress: true,
+    center: false,
+    width: 1280,
+    height: 720,
+  });
+</script>
+</body>
+</html>

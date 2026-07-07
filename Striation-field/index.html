@@ -8,11 +8,30 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 </head>
 <body>
+  <div id="transition-overlay"></div>
+
   <div id="clock-screen">
     <button id="play-btn">Play</button>
   </div>
 
   <input id="guess-input" type="text" placeholder="Guess the word..." class="hidden" />
+
+  <div id="score-bar" class="hidden">
+    <span id="round-display">Round 1 / 5</span>
+    <span id="score-sep">|</span>
+    <span id="score-display">0 pts</span>
+    <span id="score-sep2">|</span>
+    <span id="timer-display">10s</span>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div id="end-box">
+      <div id="end-rating"></div>
+      <div id="end-points"></div>
+      <div id="end-correct"></div>
+      <button id="play-again-btn">Play Again</button>
+    </div>
+  </div>
 
   <div id="ui">
     <label for="speed-slider">Speed</label>

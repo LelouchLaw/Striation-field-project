@@ -15,10 +15,22 @@ const sketch = (p) => {
   let currentWord = null;
   let guessStatus = null;
 
+  // --- Game state ---
+  const TOTAL_ROUNDS = 5;
+  const ROUND_TIME = 10;
+  let currentRound = 0;
+  let totalPoints = 0;
+  let correctCount = 0;
+  let roundAnswered = false;
+  let timerSeconds = ROUND_TIME;
+  let timerInterval = null;
+
   // --- DOM Refs ---
   let slider, sliderValue, ui;
   let diffSlider, diffValue;
   let playBtn, clockScreen, nextBtn, resetBtn, guessInput;
+  let scoreBar, roundDisplay, scoreDisplay, endScreen, endRating, endPoints, endCorrect, playAgainBtn;
+  let timerDisplay, transitionOverlay;
 
   // =========================================================
   // SETUP
@@ -38,6 +50,16 @@ const sketch = (p) => {
     nextBtn = document.getElementById("next-btn");
     resetBtn = document.getElementById("reset-btn");
     guessInput = document.getElementById("guess-input");
+    scoreBar = document.getElementById("score-bar");
+    roundDisplay = document.getElementById("round-display");
+    scoreDisplay = document.getElementById("score-display");
+    endScreen = document.getElementById("end-screen");
+    endRating = document.getElementById("end-rating");
+    endPoints = document.getElementById("end-points");
+    endCorrect = document.getElementById("end-correct");
+    playAgainBtn = document.getElementById("play-again-btn");
+    timerDisplay = document.getElementById("timer-display");
+    transitionOverlay = document.getElementById("transition-overlay");
 
     slider.addEventListener("input", () => {
       speedMultiplier = parseFloat(slider.value);
@@ -50,14 +72,12 @@ const sketch = (p) => {
     });
 
     nextBtn.addEventListener("click", () => {
-      regenerateSeed();
-      guessStatus = null;
-      guessInput.value = "";
-      initMode(currentMode);
+      advanceRound();
     });
 
     resetBtn.addEventListener("click", () => {
       guessStatus = null;
+      roundAnswered = false;
       guessInput.value = "";
     });
 
@@ -69,17 +89,42 @@ const sketch = (p) => {
       nextBtn.classList.remove("hidden");
       resetBtn.classList.remove("hidden");
       guessInput.classList.remove("hidden");
-      regenerateSeed();
-      initMode(currentMode);
+      scoreBar.classList.remove("hidden");
+      totalPoints = 0;
+      correctCount = 0;
+      currentRound = 0;
+      roundAnswered = false;
+      startRound();
+    });
+
+    playAgainBtn.addEventListener("click", () => {
+      endScreen.classList.add("hidden");
+      totalPoints = 0;
+      correctCount = 0;
+      currentRound = 0;
+      roundAnswered = false;
+      guessInput.classList.remove("hidden");
+      nextBtn.classList.remove("hidden");
+      resetBtn.classList.remove("hidden");
+      startRound();
     });
 
     guessInput.addEventListener("keypress", (e) => {
       if (e.key === "Enter") {
+        if (roundAnswered) return;
         const guess = guessInput.value.toLowerCase().trim();
         if (currentWord && guess === currentWord.toLowerCase()) {
           guessStatus = "correct";
+          correctCount++;
+          totalPoints += timerSeconds;
+          roundAnswered = true;
+          stopTimer();
+          updateScoreBar();
+          setTimeout(() => advanceRound(), 1200);
         } else {
           guessStatus = "incorrect";
+          roundAnswered = true;
+          stopTimer();
         }
       }
     });
@@ -392,6 +437,91 @@ const sketch = (p) => {
   // =========================================================
   // UTILITIES
   // =========================================================
+
+  function startRound() {
+    currentRound++;
+    roundAnswered = false;
+    guessStatus = null;
+    guessInput.value = "";
+    regenerateSeed();
+    initMode("wort");
+    updateScoreBar();
+    startTimer();
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerSeconds = ROUND_TIME;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) {
+        stopTimer();
+        if (!roundAnswered) {
+          roundAnswered = true;
+          guessStatus = "incorrect";
+          setTimeout(() => advanceRound(), 1200);
+        }
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval !== null) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function updateTimerDisplay() {
+    timerDisplay.textContent = timerSeconds + "s";
+    if (timerSeconds <= 5) {
+      timerDisplay.classList.add("urgent");
+    } else {
+      timerDisplay.classList.remove("urgent");
+    }
+  }
+
+  function advanceRound() {
+    if (currentRound >= TOTAL_ROUNDS) {
+      showEndScreen();
+    } else {
+      doTransition(() => startRound());
+    }
+  }
+
+  function doTransition(callback) {
+    transitionOverlay.classList.add("flash");
+    setTimeout(() => {
+      callback();
+      transitionOverlay.classList.remove("flash");
+    }, 250);
+  }
+
+  function updateScoreBar() {
+    roundDisplay.textContent = "Round " + currentRound + " / " + TOTAL_ROUNDS;
+    scoreDisplay.textContent = totalPoints + " pts";
+  }
+
+  function showEndScreen() {
+    stopTimer();
+    guessInput.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    resetBtn.classList.add("hidden");
+    const maxPoints = TOTAL_ROUNDS * ROUND_TIME;
+    const pct = totalPoints / maxPoints;
+    let rating;
+    if (correctCount === TOTAL_ROUNDS && pct >= 0.8) rating = "PERFECT";
+    else if (correctCount >= 4) rating = "GREAT";
+    else if (correctCount >= 3) rating = "GOOD";
+    else if (correctCount >= 1) rating = "KEEP TRYING";
+    else rating = "TRY AGAIN";
+    endRating.textContent = rating;
+    endPoints.textContent = totalPoints + " pts";
+    endCorrect.textContent = correctCount + " / " + TOTAL_ROUNDS + " correct";
+    endScreen.classList.remove("hidden");
+  }
 
   function regenerateSeed() {
     currentSeed = Math.floor(Math.random() * 99999);

@@ -76,9 +76,10 @@ const sketch = (p) => {
     });
 
     resetBtn.addEventListener("click", () => {
-      guessStatus = null;
-      roundAnswered = false;
-      guessInput.value = "";
+      if (!roundAnswered) {
+        guessStatus = null;
+        guessInput.value = "";
+      }
     });
 
     playBtn.addEventListener("click", () => {
@@ -198,20 +199,9 @@ const sketch = (p) => {
   // =========================================================
 
   p.keyPressed = () => {
-    // Check if guess input is focused
-    if (document.activeElement === guessInput) {
-      return;
-    }
+    if (document.activeElement === guessInput) return;
 
-    if (p.key === "1") {
-      currentMode = "ruhig";
-      initMode(currentMode);
-    } else if (p.key === "2") {
-      currentMode = "wort";
-      initMode(currentMode);
-    } else if (p.key === " ") {
-      paused = !paused;
-    } else if (p.key === "s" || p.key === "S") {
+    if (p.key === "s" || p.key === "S") {
       p.saveCanvas("streifenfeld_" + currentMode + "_" + speedMultiplier.toFixed(2) + "_" + currentSeed, "png");
     } else if (p.key === "r" || p.key === "R") {
       regenerateSeed();
@@ -274,8 +264,6 @@ const sketch = (p) => {
       createTextMask(currentWord, settings);
       guessStatus = null;
       guessInput.value = "";
-
-      console.log("Aktuelles Wort:", currentWord);
     } else {
       textMask = null;
       currentWord = null;
